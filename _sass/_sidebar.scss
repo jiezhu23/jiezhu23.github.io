@@ -13,15 +13,20 @@
   @include clearfix();
   margin-bottom: 1em;
 
-  @media screen and (min-width: $sidebar-screen-min-width) {
+  /* Pin the sidebar at the same (em-based) breakpoint that switches it to the
+     desktop column layout. A separate px breakpoint let the two disagree --
+     e.g. with a larger browser default font size the sidebar was taken out of
+     flow while still in its stacked mobile layout, overlapping the content. */
+  @include breakpoint($large) {
     height: 100vh;
     overflow-y: auto;               // Add scrollbar if the sidebar is too long
     position: fixed;
     padding-top: $masthead-height;
-  }
-
-  @include breakpoint($large) {
     @include span(2 of 12);
+    // A fixed element's % width is relative to the viewport, but #main (and so
+    // the content column) is capped at $large until $x-large. Cap the sidebar
+    // too so it can't run under the content column on mid-width windows.
+    max-width: 0.18 * $large;
     opacity: 1;
     -webkit-transition: opacity 0.2s ease-in-out;
             transition: opacity 0.2s ease-in-out;
@@ -130,7 +135,7 @@
 
 .sidebar .author__desktop {
   display: none;
-  @media screen and (min-width: 1024px) {
+  @include breakpoint($large) {
     display: block;
   }
 }

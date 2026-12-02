@@ -8,7 +8,7 @@ date: 2026-02-01
 authors: 'Yiyang Su, Minchul Kim, **Jie Zhu**, Christopher Perry, Feng Liu, Anil Jain, Xiaoming Liu'
 venue: 'arXiv'
 teaser: 'teasers/LocalScore.jpg'
-priority: 7
+priority: 11
 paperurl: 'https://arxiv.org/pdf/2602.01012'
 codeurl: ''
 projecturl: ''

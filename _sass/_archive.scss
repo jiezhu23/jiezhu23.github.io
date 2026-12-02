@@ -75,6 +75,13 @@
   color: mix(#fff, $gray, 15%);
 }
 
+.pub-equal-note {
+  margin-left: 0.25em;
+  font-size: 0.8em;
+  color: mix(#fff, $gray, 15%);
+  white-space: nowrap;
+}
+
 .pub-highlight {
   color: #d32f2f;
   font-weight: 700;
